@@ -1,6 +1,6 @@
 ---
 name: Mathéo
-surname: Le Floch
+surname: Le Floc
 position: "Biostatisticien"
 profilepic: "photo.jpg"
 address: "2 Rue du Sequer, 29129, Pont-L'Abbé"
