@@ -8,8 +8,8 @@ phone: +336 52 22 91 96
 # www: mariecurie.com
 email: "lefloch_matheo@yahoo.com"
 #twitter: 
-github: shaziaruybal/automate-cv-rmd
-linkedin: Matheo
+github: MatheoLeFloch29
+linkedin: Mathéo Le Floch
 aboutme: "I have recently discovered Comet Dibiasky that is approximately 10-15km in size, and based on my orbital calculations is estimated to strike Earth in 6 months and 14 days"
 date: "`r format(Sys.time(), '%B %Y')`"
 headcolor: 414141
