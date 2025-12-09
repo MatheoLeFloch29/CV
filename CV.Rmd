@@ -1,0 +1,46 @@
+---
+name: Mathéo
+surname: Le Floch
+position: "Biostatisticien"
+profilepic: "photo.jpg"
+address: "2 Rue du Sequer, 29129, Pont-L'Abbé"
+phone: +336 52 22 91 96
+# www: mariecurie.com
+email: "lefloch_matheo@yahoo.com"
+#twitter: 
+github: shaziaruybal/automate-cv-rmd
+linkedin: Matheo
+aboutme: "I have recently discovered Comet Dibiasky that is approximately 10-15km in size, and based on my orbital calculations is estimated to strike Earth in 6 months and 14 days"
+date: "`r format(Sys.time(), '%B %Y')`"
+headcolor: 414141
+output: 
+  vitae::awesomecv:
+    page_total: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(vitae)
+```
+
+# About me
+
+Passionate biostatistician with experience in clinical research and data analysis. Recently graduated with a Master 2 in Biostatistics.
+
+# Education
+
+-   **Master 2 Biostatistics**, Université X, 2025
+-   **Licence Mathématiques Appliquées**, Université Y, 2023
+
+# Awards
+
+-   Scholarship for excellence in statistics, 2024
+
+# Publications
+
+-   Dupont, J. et al. (2024). *Statistical models in clinical trials*. Journal of Biostatistics.
+-   Dupont, J. et al. (2023). *R for data analysis*. Data Science Journal.
+
+# Skills
+
+R, SAS, Python, Data Analysis, Statistical Modelling, Clinical Research
