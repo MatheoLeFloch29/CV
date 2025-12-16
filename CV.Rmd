@@ -1,46 +1,184 @@
 ---
-name: Mathéo
-surname: Le Floc
-position: "Biostatisticien"
-profilepic: "photo.jpg"
-address: "2 Rue du Sequer, 29129, Pont-L'Abbé"
-phone: +336 52 22 91 96
-# www: mariecurie.com
-email: "lefloch_matheo@yahoo.com"
-#twitter: 
-github: MatheoLeFloch29
-linkedin: Mathéo Le Floch
-aboutme: "I have recently discovered Comet Dibiasky that is approximately 10-15km in size, and based on my orbital calculations is estimated to strike Earth in 6 months and 14 days"
-date: "`r format(Sys.time(), '%B %Y')`"
-headcolor: 414141
-output: 
-  vitae::awesomecv:
-    page_total: true
+title: "Matheo Le Floch cv"
+author: Matheo Le Floch
+date: "`r Sys.Date()`"
+params:
+  pdf_mode:
+    value: true
+output:
+  pagedown::html_resume:
+    css: ['style_cv.css', 'resume']
+    self_contained: true
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
-library(vitae)
+```{r, include=FALSE}
+knitr::opts_chunk$set(
+  results='asis', 
+  echo = FALSE
+)
+
+library(magrittr) # For the pipe
+source("CV_functions.r")
+
+# Read in all data and initialize a CV printer object
+CV <- Create_my_CV(
+  data_location = "https://docs.google.com/spreadsheets/d/12S7xybRqd9zm_BgzNKOrzkBc-d23X5rsvpgu7SV_cGg/edit?gid=0#gid=0",  
+  pdf_mode = params$pdf_mode
+)
+
 ```
 
-# About me
 
-Passionate biostatistician with experience in clinical research and data analysis. Recently graduated with a Master 2 in Biostatistics.
+```{r}
+# When in pdf export mode the little dots are unaligned, so fix that with some conditional CSS.
+if(params$pdf_mode) {
+    cat("
+<style>
+:root{
+  --decorator-outer-offset-left: -6.5px;
+}
+</style>")
+}
+```
 
-# Education
 
--   **Master 2 Biostatistics**, Université X, 2025
--   **Licence Mathématiques Appliquées**, Université Y, 2023
+Aside
+================================================================================
 
-# Awards
+```{r}
+knitr::include_graphics("photo.jpg")
+```
 
--   Scholarship for excellence in statistics, 2024
+Contact {#contact}
+--------------------------------------------------------------------------------
 
-# Publications
+```{r}
+CV %>% print_contact_info()
+```
 
--   Dupont, J. et al. (2024). *Statistical models in clinical trials*. Journal of Biostatistics.
--   Dupont, J. et al. (2023). *R for data analysis*. Data Science Journal.
+Langages de programmation {#skills}
+--------------------------------------------------------------------------------
 
-# Skills
+```{r,message=F,warning=F}
+CV %>% print_skill_bars()
+```
 
-R, SAS, Python, Data Analysis, Statistical Modelling, Clinical Research
+<!-- laisser contact en nom de section pour avoir exactemet
+la même forme de liste que celle d'avant -->
+Compétences {#contact}  
+--------------------------------------------------------------------------------
+
+```{r,message=F,warning=F}
+CV %>% print_skills_info()
+```
+
+
+Main
+================================================================================
+
+Mathéo Le FLoch {#title}
+--------------------------------------------------------------------------------
+
+```{r}
+# Note the special double pipe so we modify the CV object in place
+CV %<>% print_text_block("intro") 
+```
+
+
+Formation {data-icon=graduation-cap data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r}
+CV %<>% print_section('Formation')  
+```
+
+
+Expériences de recherches {data-icon=laptop}
+--------------------------------------------------------------------------------
+
+```{r}
+CV %<>% print_section('Experiences de recherches')  
+```
+
+
+Expériences professionelles {data-icon=suitcase}
+--------------------------------------------------------------------------------
+
+```{r}
+CV %<>% print_section('Experiences professionelles')  
+```
+
+
+
+
+<!-- These breaks just force a new page so section doesnt get cut off -->
+<!--<br>
+<br>
+<br>
+
+<!-- Teaching Experience {data-icon=chalkboard-teacher} -->
+<!-- -------------------------------------------------------------------------------- -->
+
+<!-- ::: aside -->
+<!-- ```{r} -->
+<!-- CV %<>% print_text_block('teaching_experience_aside') -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ```{r} -->
+<!-- CV %<>% print_section('teaching_positions') -->
+<!-- ``` -->
+
+
+
+<!-- Selected Data Science Writing {data-icon=chart-line} -->
+<!-- -------------------------------------------------------------------------------- -->
+
+<!-- ::: aside -->
+<!-- ```{r} -->
+<!-- CV %<>% print_text_block('data_science_writing_aside') -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ```{r} -->
+<!-- CV %<>% print_section('data_science_writings') -->
+<!-- ``` -->
+
+
+
+<!-- Selected Press (About)  {data-icon=newspaper}-->
+<!----------------------------------------------------------------------------------
+
+<br>
+<br>
+
+
+<!-- Selected Press (By)  {data-icon=newspaper} -->
+<!-- -------------------------------------------------------------------------------- -->
+
+<!-- ```{r} -->
+<!-- CV %<>% print_section('by_me_press') -->
+<!-- ``` -->
+
+
+
+<!-- Selected Publications, Posters, and Talks {data-icon=book} -->
+
+
+
+```{r}
+#CV %<>% print_links()
+```
+
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+CV fait avec [**pagedown**](https://github.com/rstudio/pagedown). 
+
+Code source sur [GitHub](https://github.com/MatheoLeFloch29/CV/).
+
+Mis à jours le `r Sys.Date()`.
+
+<!-- télécharger en pdf -->
+<!-- pagedown::chrome_print("cv.html", output = "cv.pdf") -->
